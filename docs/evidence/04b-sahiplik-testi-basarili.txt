@@ -1,0 +1,133 @@
+cd /home/mertcan/Masaüstü/secure-appointment-api/secure-api; JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 ../mvnw -Dtest=io.github.mertcnkksy.appointment.AppointmentRepositoryTests --no-transfer-progress process-test-classes surefire:test
+Scanning for projects...
+Loaded 25090 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+
+------------------< io.github.mertcnkksy:secure-api >-------------------
+Building secure-api 0.0.1-SNAPSHOT
+  from pom.xml
+--------------------------------[ jar ]---------------------------------
+
+--- resources:3.5.0:resources (default-resources) @ secure-api ---
+Copying 1 resource from src/main/resources to target/classes
+Copying 0 resource from src/main/resources to target/classes
+
+--- compiler:3.16.0:compile (default-compile) @ secure-api ---
+Nothing to compile - all classes are up to date.
+
+--- resources:3.5.0:testResources (default-testResources) @ secure-api ---
+skip non existing resourceDirectory /home/mertcan/Masaüstü/secure-appointment-api/secure-api/src/test/resources
+
+--- compiler:3.16.0:testCompile (default-testCompile) @ secure-api ---
+Nothing to compile - all classes are up to date.
+
+--- surefire:3.6.1:test (default-cli) @ secure-api ---
+Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+00:29:09.387 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.github.mertcnkksy.appointment.AppointmentRepositoryTests]: AppointmentRepositoryTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:29:09.712 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.mertcnkksy.appointment.SecureApiApplication for test class io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-28T00:29:10.597+03:00  INFO 22448 --- [secure-api] [           main] i.g.m.a.AppointmentRepositoryTests       : Starting AppointmentRepositoryTests using Java 25.0.5.1 with PID 22448 (started by mertcan in /home/mertcan/Masaüstü/secure-appointment-api/secure-api)
+2026-12-28T00:29:10.607+03:00  INFO 22448 --- [secure-api] [           main] i.g.m.a.AppointmentRepositoryTests       : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T00:29:11.630+03:00  INFO 22448 --- [secure-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T00:29:11.774+03:00  INFO 22448 --- [secure-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 118 ms. Found 1 JPA repository interface.
+2026-12-28T00:29:11.892+03:00  INFO 22448 --- [secure-api] [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-28T00:29:12.296+03:00  INFO 22448 --- [secure-api] [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:5739a97a-6359-4a3c-b3a1-6522575bb716;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-28T00:29:13.048+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-28T00:29:13.131+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-28T00:29:13.731+03:00  INFO 22448 --- [secure-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T00:29:13.851+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:5739a97a-6359-4a3c-b3a1-6522575bb716]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 5739A97A-6359-4A3C-B3A1-6522575BB716/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T00:29:14.768+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists appointments cascade
+Hibernate: create table appointments (starts_at timestamp(6) with time zone not null, id uuid not null, owner_username varchar(100) not null, reason varchar(500) not null, primary key (id))
+2026-12-28T00:29:14.811+03:00  INFO 22448 --- [secure-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T00:29:14.971+03:00  INFO 22448 --- [secure-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-28T00:29:15.291+03:00  INFO 22448 --- [secure-api] [           main] i.g.m.a.AppointmentRepositoryTests       : Started AppointmentRepositoryTests in 5.428 seconds (process running for 8.223)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/mertcan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Hibernate: insert into appointments (owner_username,reason,starts_at,id) values (?,?,?,?)
+Hibernate: select a1_0.id,a1_0.owner_username,a1_0.reason,a1_0.starts_at from appointments a1_0 where a1_0.id=? and a1_0.owner_username=?
+Hibernate: insert into appointments (owner_username,reason,starts_at,id) values (?,?,?,?)
+Hibernate: select a1_0.id,a1_0.owner_username,a1_0.reason,a1_0.starts_at from appointments a1_0 where a1_0.id=? and a1_0.owner_username=?
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.562 s -- in io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+
+Results:
+
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+
+00:29:09.387 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.github.mertcnkksy.appointment.AppointmentRepositoryTests]: AppointmentRepositoryTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:29:09.712 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.mertcnkksy.appointment.SecureApiApplication for test class io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-28T00:29:10.597+03:00  INFO 22448 --- [secure-api] [           main] i.g.m.a.AppointmentRepositoryTests       : Starting AppointmentRepositoryTests using Java 25.0.5.1 with PID 22448 (started by mertcan in /home/mertcan/Masaüstü/secure-appointment-api/secure-api)
+2026-12-28T00:29:10.607+03:00  INFO 22448 --- [secure-api] [           main] i.g.m.a.AppointmentRepositoryTests       : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T00:29:11.630+03:00  INFO 22448 --- [secure-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T00:29:11.774+03:00  INFO 22448 --- [secure-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 118 ms. Found 1 JPA repository interface.
+2026-12-28T00:29:11.892+03:00  INFO 22448 --- [secure-api] [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-28T00:29:12.296+03:00  INFO 22448 --- [secure-api] [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:5739a97a-6359-4a3c-b3a1-6522575bb716;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-28T00:29:13.048+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-28T00:29:13.131+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-28T00:29:13.731+03:00  INFO 22448 --- [secure-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T00:29:13.851+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:5739a97a-6359-4a3c-b3a1-6522575bb716]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 5739A97A-6359-4A3C-B3A1-6522575BB716/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T00:29:14.768+03:00  INFO 22448 --- [secure-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists appointments cascade
+Hibernate: create table appointments (starts_at timestamp(6) with time zone not null, id uuid not null, owner_username varchar(100) not null, reason varchar(500) not null, primary key (id))
+2026-12-28T00:29:14.811+03:00  INFO 22448 --- [secure-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T00:29:14.971+03:00  INFO 22448 --- [secure-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-28T00:29:15.291+03:00  INFO 22448 --- [secure-api] [           main] i.g.m.a.AppointmentRepositoryTests       : Started AppointmentRepositoryTests in 5.428 seconds (process running for 8.223)
+Hibernate: insert into appointments (owner_username,reason,starts_at,id) values (?,?,?,?)
+Hibernate: select a1_0.id,a1_0.owner_username,a1_0.reason,a1_0.starts_at from appointments a1_0 where a1_0.id=? and a1_0.owner_username=?
+Hibernate: insert into appointments (owner_username,reason,starts_at,id) values (?,?,?,?)
+Hibernate: select a1_0.id,a1_0.owner_username,a1_0.reason,a1_0.starts_at from appointments a1_0 where a1_0.id=? and a1_0.owner_username=?
+------------------------------------------------------------------------
+BUILD SUCCESS
+------------------------------------------------------------------------
+Total time:  13.536 s
+Finished at: 2026-12-28T00:29:16+03:00
+------------------------------------------------------------------------
