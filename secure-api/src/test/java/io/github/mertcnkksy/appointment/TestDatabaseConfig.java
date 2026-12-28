@@ -22,6 +22,7 @@ class TestDatabaseConfig {
             registry.add("spring.datasource.url", postgres::getJdbcUrl);
             registry.add("DB_PASSWORD", postgres::getPassword);
             registry.add("APP_DB_PASSWORD", () -> "app-test");
+            registry.add("JWT_SECRET", () -> "sentetik-test-anahtari-0-0123456789");
         };
     }
 }

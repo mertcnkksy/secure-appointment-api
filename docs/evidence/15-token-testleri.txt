@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.TokenServiceTests
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.339 s -- in io.github.mertcnkksy.appointment.TokenServiceTests
+
+  gecti: unsignedTokenIsRejected
+  gecti: tokenCarriesUsername
+  gecti: shortSecretIsRejected
+  gecti: changedUsernameIsRejected
+  gecti: tokenFromAnotherKeyIsRejected
+  gecti: expiredTokenIsRejected
