@@ -9,10 +9,12 @@ AYSE="ayse_$SUFFIX"
 MEHMET="mehmet_$SUFFIX"
 PASSWORD="$(openssl rand -hex 12)"
 APPOINTMENT='{"startsAt":"2030-01-15T09:00:00Z","reason":"Kontrol"}'
+total=0
 failures=0
 
 check() {
     local name="$1" expected="$2" actual="$3" result="GECTI"
+    total=$((total + 1))
     if [ "$expected" != "$actual" ]; then
         result="KALDI"
         failures=$((failures + 1))
@@ -42,6 +44,11 @@ create() {
 }
 
 read_as() { status -H "Authorization: Bearer $1" "$BASE$2"; }
+
+search_total() {
+    curl -s -G -H "Authorization: Bearer $1" --data-urlencode "q=$2" "$BASE/api/appointments" \
+        | sed -nE 's/.*"totalItems":([0-9]+).*/\1/p'
+}
 
 check "kayit: ayse" 201 "$(post /api/users "$(credentials "$AYSE" "$PASSWORD")")"
 check "kayit: mehmet" 201 "$(post /api/users "$(credentials "$MEHMET" "$PASSWORD")")"
@@ -76,11 +83,17 @@ check "randevu: token olmadan okuma" 401 "$(status "$BASE$appointment")"
 check "randevu: imzasi degistirilmis token" 401 "$(read_as "$tampered" "$appointment")"
 check "randevu: gecmis tarih" 400 "$(post /api/appointments \
     '{"startsAt":"2020-01-15T09:00:00Z","reason":"Kontrol"}' -H "Authorization: Bearer $ayse_token")"
+check "liste: sahibi kendi kayitlarini gorur" 2 "$(search_total "$ayse_token" "")"
+check "liste: baskasinin kayitlari gorunmez" 0 "$(search_total "$mehmet_token" "")"
+check "liste: token olmadan" 401 "$(status "$BASE/api/appointments")"
+check "liste: sayfa boyutu siniri" 400 "$(read_as "$ayse_token" "/api/appointments?size=1000")"
+check "arama: SQL injection denemesi 1" 0 "$(search_total "$mehmet_token" "' or 1=1 --")"
+check "arama: SQL injection denemesi 2" 0 "$(search_total "$mehmet_token" "') or 1=1 --")"
 
 echo
 if [ "$failures" -eq 0 ]; then
-    echo "SONUC: 12 kontrolun hepsi gecti"
+    echo "SONUC: $total kontrolun hepsi gecti"
 else
-    echo "SONUC: $failures kontrol kaldi"
+    echo "SONUC: $total kontrolden $failures tanesi kaldi"
     exit 1
 fi
