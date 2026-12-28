@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Calisan API'yi gercek HTTP istekleriyle kontrol eder.
-# Kullanim: scripts/check-api.sh [adres]
+# Kullanim: [API_LOG=gunluk-dosyasi] scripts/check-api.sh [adres]
+# API_LOG verilirse reddedilen parolanin gunluge yazilip yazilmadigi da kontrol edilir.
 set -uo pipefail
 
 BASE="${1:-http://localhost:8080}"
@@ -104,6 +105,22 @@ check "sinir: 5 hatadan sonra giris kapali" 429 \
     "$(post /api/auth/login "$(credentials "$MEHMET" "$PASSWORD")")"
 check "sinir: baska kullanici etkilenmez" 200 \
     "$(post /api/auth/login "$(credentials "$AYSE" "$PASSWORD")")"
+
+internal_details="$(curl -s -H "Authorization: Bearer $ayse_token" "$BASE/api/appointments/gecersiz" \
+    | grep -ciE 'exception|org\.springframework|stacktrace')"
+check "ayar: hata yaniti ic ayrinti icermez" 0 "$internal_details"
+cors_headers="$(curl -s -D - -o /dev/null -H "Origin: https://ornek.invalid" \
+    -H "Authorization: Bearer $ayse_token" "$BASE/api/appointments" \
+    | grep -ci '^access-control-allow-origin')"
+check "ayar: yabanci kaynaga CORS izni yok" 0 "$cors_headers"
+check "envanter: eski surum kapali" 401 "$(status "$BASE/api/v0/appointments")"
+
+if [ -n "${API_LOG:-}" ]; then
+    rejected_password="s$(openssl rand -hex 4)"
+    post /api/users "$(credentials "gunluk_$SUFFIX" "$rejected_password")" > /dev/null
+    sleep 1
+    check "gunluk: reddedilen parola yazilmaz" 0 "$(grep -cF "$rejected_password" "$API_LOG")"
+fi
 
 echo
 if [ "$failures" -eq 0 ]; then

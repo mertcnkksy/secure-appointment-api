@@ -1,0 +1,30 @@
+GECTI  kayit: ayse                                beklenen 201, gelen 201
+GECTI  kayit: mehmet                              beklenen 201, gelen 201
+GECTI  kayit: alinmis kullanici adi               beklenen 409, gelen 409
+GECTI  kayit: kisa parola                         beklenen 400, gelen 400
+GECTI  kayit: bozuk JSON                          beklenen 400, gelen 400
+GECTI  giris: yanlis parola                       beklenen 401, gelen 401
+GECTI  randevu: sahibi okur                       beklenen 200, gelen 200
+GECTI  randevu: baskasi okuyamaz                  beklenen 404, gelen 404
+GECTI  randevu: istemci sahibi secemez            beklenen 404, gelen 404
+GECTI  randevu: token olmadan okuma               beklenen 401, gelen 401
+GECTI  randevu: imzasi degistirilmis token        beklenen 401, gelen 401
+GECTI  randevu: gecmis tarih                      beklenen 400, gelen 400
+GECTI  liste: sahibi kendi kayitlarini gorur      beklenen 2, gelen 2
+GECTI  liste: baskasinin kayitlari gorunmez       beklenen 0, gelen 0
+GECTI  liste: token olmadan                       beklenen 401, gelen 401
+GECTI  liste: sayfa boyutu siniri                 beklenen 400, gelen 400
+GECTI  arama: SQL injection denemesi 1            beklenen 0, gelen 0
+GECTI  arama: SQL injection denemesi 2            beklenen 0, gelen 0
+GECTI  yonetici: kayitta rol gonderme             beklenen 201, gelen 201
+GECTI  yonetici: gonderilen rol gecersiz          beklenen 403, gelen 403
+GECTI  yonetici: normal kullanici giremez         beklenen 403, gelen 403
+GECTI  yonetici: token olmadan                    beklenen 401, gelen 401
+GECTI  sinir: 5 hatadan sonra giris kapali        beklenen 429, gelen 429
+GECTI  sinir: baska kullanici etkilenmez          beklenen 200, gelen 200
+GECTI  ayar: hata yaniti ic ayrinti icermez       beklenen 0, gelen 0
+GECTI  ayar: yabanci kaynaga CORS izni yok        beklenen 0, gelen 0
+GECTI  envanter: eski surum kapali                beklenen 401, gelen 401
+GECTI  gunluk: reddedilen parola yazilmaz         beklenen 0, gelen 0
+
+SONUC: 28 kontrolun hepsi gecti
