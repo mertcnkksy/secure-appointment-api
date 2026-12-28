@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentSearchApiTests
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.322 s -- in io.github.mertcnkksy.appointment.AppointmentSearchApiTests
+
+  gecti: resultsAreSplitIntoPages
+  gecti: searchIgnoresCase
+  gecti: anonymousCannotList
+  gecti: searchTextIsTreatedAsData(String)[1]
+  gecti: searchTextIsTreatedAsData(String)[2]
+  gecti: searchTextIsTreatedAsData(String)[3]
+  gecti: searchTextIsTreatedAsData(String)[4]
+  gecti: invalidPagingIsRejected(String, String)[1]
+  gecti: invalidPagingIsRejected(String, String)[2]
+  gecti: invalidPagingIsRejected(String, String)[3]
+  gecti: listContainsOnlyOwnAppointments
