@@ -12,11 +12,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
-import java.util.UUID;
-
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -30,18 +26,6 @@ class UserApiTests {
 
     @Autowired
     private MockMvc mvc;
-
-    @Test
-    void registeredUserCanAuthenticate() throws Exception {
-        register("kayit_testi", PASSWORD).andExpect(status().isCreated());
-
-        mvc.perform(get("/api/appointments/" + UUID.randomUUID())
-                        .with(httpBasic("kayit_testi", PASSWORD)))
-                .andExpect(status().isNotFound());
-        mvc.perform(get("/api/appointments/" + UUID.randomUUID())
-                        .with(httpBasic("kayit_testi", "yanlis-parola-1")))
-                .andExpect(status().isUnauthorized());
-    }
 
     @Test
     void duplicateUsernameIsRejected() throws Exception {
