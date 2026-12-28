@@ -1,5 +1,6 @@
 package io.github.mertcnkksy.appointment;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,17 +23,24 @@ public class AuthController {
 
     private final AuthenticationManager authenticationManager;
     private final TokenService tokenService;
+    private final RequestLimits limits;
 
-    public AuthController(AuthenticationManager authenticationManager, TokenService tokenService) {
+    public AuthController(AuthenticationManager authenticationManager, TokenService tokenService,
+                          RequestLimits limits) {
         this.authenticationManager = authenticationManager;
         this.tokenService = tokenService;
+        this.limits = limits;
     }
 
     @PostMapping("/login")
-    public TokenResponse login(@Valid @RequestBody LoginRequest request) {
+    public TokenResponse login(@Valid @RequestBody LoginRequest request,
+                               HttpServletRequest httpRequest) {
+        String ip = httpRequest.getRemoteAddr();
+        limits.beforeLogin(request.username(), ip);
         Authentication user = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(
                         request.username(), request.password()));
+        limits.afterSuccessfulLogin(request.username(), ip);
         List<String> roles = user.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .filter(authority -> authority.startsWith("ROLE_"))

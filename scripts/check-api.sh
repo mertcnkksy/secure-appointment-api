@@ -97,6 +97,14 @@ check "yonetici: gonderilen rol gecersiz" 403 "$(read_as "$(token "$ROLE_USER_NA
 check "yonetici: normal kullanici giremez" 403 "$(read_as "$ayse_token" /api/admin/users)"
 check "yonetici: token olmadan" 401 "$(status "$BASE/api/admin/users")"
 
+for _ in 1 2 3 4 5; do
+    post /api/auth/login "$(credentials "$MEHMET" "yanlis-parola-1")" > /dev/null
+done
+check "sinir: 5 hatadan sonra giris kapali" 429 \
+    "$(post /api/auth/login "$(credentials "$MEHMET" "$PASSWORD")")"
+check "sinir: baska kullanici etkilenmez" 200 \
+    "$(post /api/auth/login "$(credentials "$AYSE" "$PASSWORD")")"
+
 echo
 if [ "$failures" -eq 0 ]; then
     echo "SONUC: $total kontrolun hepsi gecti"

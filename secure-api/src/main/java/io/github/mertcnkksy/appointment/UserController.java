@@ -1,5 +1,6 @@
 package io.github.mertcnkksy.appointment;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -15,14 +16,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
     private final UserService userService;
+    private final RequestLimits limits;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, RequestLimits limits) {
         this.userService = userService;
+        this.limits = limits;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void register(@Valid @RequestBody RegisterUserRequest request) {
+    public void register(@Valid @RequestBody RegisterUserRequest request,
+                         HttpServletRequest httpRequest) {
+        limits.beforeRegistration(httpRequest.getRemoteAddr());
         userService.register(request.username(), request.password());
     }
 
