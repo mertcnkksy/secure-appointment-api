@@ -10,11 +10,13 @@ import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 
 @Service
 public class TokenService {
 
     static final Duration TOKEN_LIFETIME = Duration.ofMinutes(15);
+    static final String ROLES_CLAIM = "roles";
 
     private final JwtEncoder jwtEncoder;
     private final Clock clock;
@@ -24,12 +26,13 @@ public class TokenService {
         this.clock = clock;
     }
 
-    public String issue(String username) {
+    public String issue(String username, List<String> roles) {
         Instant now = clock.instant();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).type("JWT").build();
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer(JwtConfig.ISSUER)
                 .subject(username)
+                .claim(ROLES_CLAIM, roles)
                 .issuedAt(now)
                 .expiresAt(now.plus(TOKEN_LIFETIME))
                 .build();

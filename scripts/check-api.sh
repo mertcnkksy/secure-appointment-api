@@ -90,6 +90,13 @@ check "liste: sayfa boyutu siniri" 400 "$(read_as "$ayse_token" "/api/appointmen
 check "arama: SQL injection denemesi 1" 0 "$(search_total "$mehmet_token" "' or 1=1 --")"
 check "arama: SQL injection denemesi 2" 0 "$(search_total "$mehmet_token" "') or 1=1 --")"
 
+ROLE_USER_NAME="rol_$SUFFIX"
+check "yonetici: kayitta rol gonderme" 201 "$(post /api/users \
+    "{\"username\":\"$ROLE_USER_NAME\",\"password\":\"$PASSWORD\",\"role\":\"ADMIN\"}")"
+check "yonetici: gonderilen rol gecersiz" 403 "$(read_as "$(token "$ROLE_USER_NAME")" /api/admin/users)"
+check "yonetici: normal kullanici giremez" 403 "$(read_as "$ayse_token" /api/admin/users)"
+check "yonetici: token olmadan" 401 "$(status "$BASE/api/admin/users")"
+
 echo
 if [ "$failures" -eq 0 ]; then
     echo "SONUC: $total kontrolun hepsi gecti"

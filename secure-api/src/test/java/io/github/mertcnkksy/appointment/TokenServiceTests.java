@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -62,7 +63,7 @@ class TokenServiceTests {
     }
 
     private String issue(SecretKey signingKey, Clock clock) {
-        return new TokenService(config.jwtEncoder(signingKey), clock).issue("ayse");
+        return new TokenService(config.jwtEncoder(signingKey), clock).issue("ayse", List.of("ROLE_USER"));
     }
 
     private void assertRejected(String token) {
