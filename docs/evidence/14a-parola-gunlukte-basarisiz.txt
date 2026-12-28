@@ -1,0 +1,66 @@
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.UserApiTests
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.694 s <<< FAILURE! -- in io.github.mertcnkksy.appointment.UserApiTests
+io.github.mertcnkksy.appointment.UserApiTests.rejectedPasswordIsNotLogged(CapturedOutput) -- Time elapsed: 0.144 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-28T12:31:48.537+03:00  INFO 125296 --- [secure-api] [           main] i.g.mertcnkksy.appointment.UserApiTests  : Starting UserApiTests using Java 25.0.5.1 with PID 125296 (started by mertcan in /home/mertcan/Masaüstü/secure-appointment-api/secure-api)
+2026-12-28T12:31:48.539+03:00  INFO 125296 --- [secure-api] [           main] i.g.mertcnkksy.appointment.UserApiTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T12:31:48.829+03:00  INFO 125296 --- [secure-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T12:31:48.837+03:00  INFO 125296 --- [secure-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 2 JPA repository interfaces.
+2026-12-28T12:31:49.036+03:00  INFO 125296 --- [secure-api] [           main] tc.postgres:18.7                         : Creating container for image: postgres:18.7
+2026-12-28T12:31:49.164+03:00  INFO 125296 --- [secure-api] [           main] tc.postgres:18.7                         : Container postgres:18.7 is starting: 717e3505a1d5c2ef51fcf0994fcea87e459f678eb16bd6c6501f2b7476c617d6
+2026-12-28T12:31:51.018+03:00  INFO 125296 --- [secure-api] [           main] tc.postgres:18.7                         : Container postgres:18.7 started in PT1.981707831S
+2026-12-28T12:31:51.019+03:00  INFO 125296 --- [secure-api] [           main] tc.postgres:18.7                         : Container is started (JDBC URL: jdbc:postgresql://localhost:32800/appointments?loggerLevel=OFF)
+2026-12-28T12:31:51.104+03:00  INFO 125296 --- [secure-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32800/appointments?loggerLevel=OFF (PostgreSQL 18.7)
+2026-12-28T12:31:51.127+03:00  INFO 125296 --- [secure-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-28T12:31:51.129+03:00  INFO 125296 --- [secure-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.007s)
+2026-12-28T12:31:51.144+03:00  INFO 125296 --- [secure-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-28T12:31:51.179+03:00  INFO 125296 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-28T12:31:51.183+03:00  INFO 125296 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create appointments"
+2026-12-28T12:31:51.203+03:00  INFO 125296 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create app role"
+2026-12-28T12:31:51.227+03:00  INFO 125296 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create users"
+2026-12-28T12:31:51.238+03:00  INFO 125296 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.025s)
+2026-12-28T12:31:51.262+03:00  INFO 125296 --- [secure-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-28T12:31:51.284+03:00  INFO 125296 --- [secure-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T12:31:51.286+03:00  INFO 125296 --- [secure-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-28T12:31:51.300+03:00  INFO 125296 --- [secure-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@16af0251
+2026-12-28T12:31:51.300+03:00  INFO 125296 --- [secure-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-28T12:31:51.311+03:00  INFO 125296 --- [secure-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32800/appointments?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: appointments/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T12:31:51.358+03:00  INFO 125296 --- [secure-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T12:31:51.377+03:00  INFO 125296 --- [secure-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T12:31:51.615+03:00  INFO 125296 --- [secure-api] [           main] itializeUserDetailsBeanManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28T12:31:52.045+03:00  INFO 125296 --- [secure-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-28T12:31:52.046+03:00  INFO 125296 --- [secure-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-28T12:31:52.050+03:00  INFO 125296 --- [secure-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-28T12:31:52.141+03:00  INFO 125296 --- [secure-api] [           main] i.g.mertcnkksy.appointment.UserApiTests  : Started UserApiTests in 3.691 seconds (process running for 12.75)
+2026-12-28T12:31:52.255+03:00  WARN 125296 --- [secure-api] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public void io.github.mertcnkksy.appointment.UserController.register(io.github.mertcnkksy.appointment.RegisterUserRequest): [Field error in object 'registerUserRequest' on field 'password': rejected value [gizli-9x7q]; codes [Size.registerUserRequest.password,Size.password,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registerUserRequest.password,password]; arguments []; default message [password],128,12]; default message [size must be between 12 and 128]] ]
+"
+not to contain:
+  "gizli-9x7q"
+
+	at io.github.mertcnkksy.appointment.UserApiTests.rejectedPasswordIsNotLogged(UserApiTests.java:62)
+

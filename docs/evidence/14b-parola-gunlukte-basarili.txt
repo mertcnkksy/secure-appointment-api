@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentApiTests
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in io.github.mertcnkksy.appointment.AppointmentApiTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentServiceTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.642 s -- in io.github.mertcnkksy.appointment.AppointmentServiceTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.DatabaseRoleTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.941 s -- in io.github.mertcnkksy.appointment.DatabaseRoleTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.SecureApiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in io.github.mertcnkksy.appointment.SecureApiApplicationTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.UserApiTests
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.666 s -- in io.github.mertcnkksy.appointment.UserApiTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.UserServiceTests
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.908 s -- in io.github.mertcnkksy.appointment.UserServiceTests
