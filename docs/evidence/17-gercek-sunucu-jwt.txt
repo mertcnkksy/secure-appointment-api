@@ -1,0 +1,14 @@
+GECTI  kayit: ayse                                beklenen 201, gelen 201
+GECTI  kayit: mehmet                              beklenen 201, gelen 201
+GECTI  kayit: alinmis kullanici adi               beklenen 409, gelen 409
+GECTI  kayit: kisa parola                         beklenen 400, gelen 400
+GECTI  kayit: bozuk JSON                          beklenen 400, gelen 400
+GECTI  giris: yanlis parola                       beklenen 401, gelen 401
+GECTI  randevu: sahibi okur                       beklenen 200, gelen 200
+GECTI  randevu: baskasi okuyamaz                  beklenen 404, gelen 404
+GECTI  randevu: istemci sahibi secemez            beklenen 404, gelen 404
+GECTI  randevu: token olmadan okuma               beklenen 401, gelen 401
+GECTI  randevu: imzasi degistirilmis token        beklenen 401, gelen 401
+GECTI  randevu: gecmis tarih                      beklenen 400, gelen 400
+
+SONUC: 12 kontrolun hepsi gecti
