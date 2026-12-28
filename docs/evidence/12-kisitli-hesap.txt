@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentApiTests
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.978 s -- in io.github.mertcnkksy.appointment.AppointmentApiTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.430 s -- in io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.AppointmentServiceTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.650 s -- in io.github.mertcnkksy.appointment.AppointmentServiceTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.DatabaseRoleTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.985 s -- in io.github.mertcnkksy.appointment.DatabaseRoleTests
+-------------------------------------------------------------------------------
+Test set: io.github.mertcnkksy.appointment.SecureApiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.429 s -- in io.github.mertcnkksy.appointment.SecureApiApplicationTests
