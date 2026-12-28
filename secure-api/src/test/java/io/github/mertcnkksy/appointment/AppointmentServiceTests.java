@@ -10,7 +10,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 
 @DataJpaTest
-@Import(AppointmentService.class)
+@Import({AppointmentService.class, TestDatabaseConfig.class})
 class AppointmentServiceTests {
 
     private static final CreateAppointmentRequest REQUEST =

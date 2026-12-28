@@ -1,5 +1,7 @@
 package io.github.mertcnkksy.appointment;
 
+import org.springframework.context.annotation.Import;
+
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -9,6 +11,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
 @DataJpaTest
+@Import(TestDatabaseConfig.class)
 class AppointmentRepositoryTests {
 
     private static final Instant STARTS_AT = Instant.parse("2030-01-15T09:00:00Z");

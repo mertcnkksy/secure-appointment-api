@@ -1,0 +1,11 @@
+$ ./mvnw test 2>&1 | grep -E "Tests run:|BUILD|Caused by|Migrating schema|COMPILATION|ERROR.*\.java"
+2026-12-28T11:54:44.479+03:00  INFO 72414 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create appointments"
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.222 s -- in io.github.mertcnkksy.appointment.AppointmentRepositoryTests
+2026-12-28T11:54:49.510+03:00  INFO 72414 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create appointments"
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.675 s -- in io.github.mertcnkksy.appointment.AppointmentServiceTests
+2026-12-28T11:54:52.458+03:00  INFO 72414 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create appointments"
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.445 s -- in io.github.mertcnkksy.appointment.SecureApiApplicationTests
+2026-12-28T11:54:55.727+03:00  INFO 72414 --- [secure-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create appointments"
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.052 s -- in io.github.mertcnkksy.appointment.AppointmentApiTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
